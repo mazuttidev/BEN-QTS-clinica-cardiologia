@@ -33,7 +33,6 @@ class Usuario extends Authenticatable
         return [
             'ativo' => 'boolean',
             'criado_em' => 'datetime',
-            'senha_hash' => 'hashed',
         ];
     }
 
