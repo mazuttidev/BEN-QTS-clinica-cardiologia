@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Paciente extends Model
+{
+    protected $table = 'pacientes';
+    protected $primaryKey = 'id_paciente';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'cpf',
+        'nome',
+        'telefone',
+        'data_nascimento',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'data_nascimento' => 'date',
+        ];
+    }
+
+    public function consultas()
+    {
+        return $this->hasMany(Consulta::class, 'id_paciente', 'id_paciente');
+    }
+}
