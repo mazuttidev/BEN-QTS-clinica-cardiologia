@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ConsultaController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -21,19 +22,27 @@ Route::middleware('auth')->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    // Consultas (médico)
-    // Route::get('/consultas/create',          [ConsultaController::class, 'create'])->name('consultas.create')->middleware('perfil:medico');
-    // Route::post('/consultas/buscar-paciente', [ConsultaController::class, 'buscarPaciente'])->name('consultas.buscarPaciente')->middleware('perfil:medico');
-    // Route::post('/consultas',                [ConsultaController::class, 'store'])->name('consultas.store')->middleware('perfil:medico');
-    // Route::get('/consultas/{id}',            [ConsultaController::class, 'show'])->name('consultas.show')->middleware('perfil:medico');
-    // Route::get('/consultas',                 [ConsultaController::class, 'index'])->name('consultas.index')->middleware('perfil:medico');
+    // ── Consultas (médico) ───────────────────────────────────────
+    Route::middleware('perfil:medico')->group(function () {
+        Route::get('/consultas', [ConsultaController::class, 'index'])->name('consultas.index');
+        Route::get('/consultas/create', [ConsultaController::class, 'create'])->name('consultas.create');
+        Route::post('/consultas/buscar-paciente', [ConsultaController::class, 'buscarPaciente'])->name('consultas.buscarPaciente');
+        Route::post('/consultas', [ConsultaController::class, 'store'])->name('consultas.store');
+        Route::get('/consultas/{id}', [ConsultaController::class, 'show'])->name('consultas.show');
+    });
 
-    // Pacientes (atendente + admin)
-    // Route::resource('pacientes', PacienteController::class)->middleware('perfil:atendente,admin');
+    // ── Pacientes (atendente + admin) — stubs para próximas etapas
+    Route::middleware('perfil:atendente,admin')->group(function () {
+        Route::get('/pacientes', fn () => redirect()->route('dashboard')->with('info', 'Módulo Pacientes em desenvolvimento.'))->name('pacientes.index');
+    });
 
-    // Médicos (atendente + admin)
-    // Route::resource('medicos', MedicoController::class)->middleware('perfil:atendente,admin');
+    // ── Médicos (atendente + admin) — stubs para próximas etapas
+    Route::middleware('perfil:atendente,admin')->group(function () {
+        Route::get('/medicos', fn () => redirect()->route('dashboard')->with('info', 'Módulo Médicos em desenvolvimento.'))->name('medicos.index');
+    });
 
-    // Funcionários (admin)
-    // Route::resource('funcionarios', FuncionarioController::class)->middleware('perfil:admin');
+    // ── Funcionários (admin) — stubs para próximas etapas
+    Route::middleware('perfil:admin')->group(function () {
+        Route::get('/funcionarios', fn () => redirect()->route('dashboard')->with('info', 'Módulo Funcionários em desenvolvimento.'))->name('funcionarios.index');
+    });
 });
