@@ -167,7 +167,7 @@
             </a>
         @endif
 
-        @if(Auth::user()->isAdmin() || Auth::user()->isAtendente())
+        @if(Auth::user()->isAtendente())
             <div class="sidebar-section">Cadastros</div>
             <a href="{{ route('pacientes.index') }}" class="{{ request()->routeIs('pacientes.*') ? 'active' : '' }}">
                 Pacientes
@@ -178,6 +178,7 @@
         @endif
 
         @if(Auth::user()->isAdmin())
+            <div class="sidebar-section">Cadastros</div>
             <a href="{{ route('funcionarios.index') }}" class="{{ request()->routeIs('funcionarios.*') ? 'active' : '' }}">
                 Funcionários
             </a>

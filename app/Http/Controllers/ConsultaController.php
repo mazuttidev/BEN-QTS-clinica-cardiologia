@@ -22,7 +22,7 @@ class ConsultaController extends Controller
 
         if (! preg_match('/^\d{3}\.\d{3}\.\d{3}-\d{2}$/', $cpf)) {
             return response()->json(
-                ['erro' => 'CPF inválido. Use o formato 000.000.000-00.'],
+                ['erro' => 'CPF incorreto ou nao preenchido.'],
                 422
             );
         }
@@ -53,7 +53,7 @@ class ConsultaController extends Controller
             'diagnostico'        => ['required', 'string', 'max:2000'],
             'tratamento_sugerido' => ['nullable', 'string', 'max:2000'],
         ], [
-            'id_paciente.required'        => 'Busque e selecione um paciente antes de salvar.',
+            'id_paciente.required'        => 'CPF incorreto ou nao preenchido.',
             'descricao_sintomas.required' => 'A descrição dos sintomas é obrigatória.',
             'temperatura.required'        => 'A temperatura é obrigatória.',
             'temperatura.between'         => 'A temperatura deve ser entre 30°C e 45°C.',

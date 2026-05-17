@@ -37,7 +37,7 @@
     ">+ Incluir Nova Consulta</a>
 
 @elseif(Auth::user()->isAdmin())
-    <p style="color:#4a5568;">Use o menu lateral para gerenciar médicos e funcionários.</p>
+    <p style="color:#4a5568;">Use o menu lateral para gerenciar funcionários.</p>
 
 @elseif(Auth::user()->isAtendente())
     <p style="color:#4a5568;">Use o menu lateral para gerenciar pacientes e médicos.</p>

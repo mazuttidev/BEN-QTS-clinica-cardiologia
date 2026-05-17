@@ -165,11 +165,6 @@
 @endsection
 
 @section('content')
-
-@if(session('sucesso'))
-    <div class="alert alert-success">{{ session('sucesso') }}</div>
-@endif
-
 <h1 class="page-title">Detalhes da Consulta</h1>
 
 {{-- ── Cabeçalho: código + status ─────────────────────────────── --}}
@@ -180,8 +175,9 @@
         <div class="date-value">{{ $consulta->data_horario->format('d/m/Y') }} às {{ $consulta->data_horario->format('H:i') }}</div>
     </div>
     <div style="display:flex; flex-direction:column; align-items:flex-end; gap:.5rem;">
+        <span style="font-size:.7rem; font-weight:700; color:#718096; text-transform:uppercase; letter-spacing:.5px;">Pagamento</span>
         <span class="status-badge status-{{ $consulta->status_pagamento }}">
-            {{ ucfirst($consulta->status_pagamento) }}
+            {{ $consulta->status_pagamento === 'pendente' ? 'Em aberto' : ucfirst($consulta->status_pagamento) }}
         </span>
     </div>
 </div>

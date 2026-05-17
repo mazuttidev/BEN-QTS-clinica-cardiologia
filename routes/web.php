@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ConsultaController;
+use App\Http\Controllers\MedicoController;
+use App\Http\Controllers\PacienteController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -31,14 +33,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/consultas/{id}', [ConsultaController::class, 'show'])->name('consultas.show');
     });
 
-    // ── Pacientes (atendente + admin) — stubs para próximas etapas
-    Route::middleware('perfil:atendente,admin')->group(function () {
-        Route::get('/pacientes', fn () => redirect()->route('dashboard')->with('info', 'Módulo Pacientes em desenvolvimento.'))->name('pacientes.index');
-    });
-
-    // ── Médicos (atendente + admin) — stubs para próximas etapas
-    Route::middleware('perfil:atendente,admin')->group(function () {
-        Route::get('/medicos', fn () => redirect()->route('dashboard')->with('info', 'Módulo Médicos em desenvolvimento.'))->name('medicos.index');
+    // ── Cadastros de apoio (atendente)
+    Route::middleware('perfil:atendente')->group(function () {
+        Route::resource('pacientes', PacienteController::class);
+        Route::resource('medicos', MedicoController::class);
     });
 
     // ── Funcionários (admin) — stubs para próximas etapas

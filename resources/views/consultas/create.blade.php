@@ -373,7 +373,7 @@
         desativarFormulario();
 
         if (! /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(cpf)) {
-            feedback.innerHTML = '<div class="cpf-error">CPF inválido. Use o formato 000.000.000-00.</div>';
+            feedback.innerHTML = '<div class="cpf-error">CPF incorreto ou nao preenchido.</div>';
             return;
         }
 

@@ -117,7 +117,7 @@ tbody tr:hover { background: #f7fafc; }
                     <th>Código</th>
                     <th>Data / Horário</th>
                     <th>Paciente</th>
-                    <th>Status</th>
+                    <th>Pagamento</th>
                     <th></th>
                 </tr>
             </thead>
@@ -132,7 +132,7 @@ tbody tr:hover { background: #f7fafc; }
                     <td>{{ $consulta->paciente->nome }}</td>
                     <td>
                         <span class="status-badge status-{{ $consulta->status_pagamento }}">
-                            {{ ucfirst($consulta->status_pagamento) }}
+                            {{ $consulta->status_pagamento === 'pendente' ? 'Em aberto' : ucfirst($consulta->status_pagamento) }}
                         </span>
                     </td>
                     <td>
